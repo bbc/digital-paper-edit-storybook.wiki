@@ -1,4 +1,4 @@
-# Release process for storybook
+# Release process for Storybook
 
 ## On every commit to branch:
 
