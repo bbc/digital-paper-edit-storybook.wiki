@@ -1,20 +1,31 @@
 # Release process for storybook
 
-Where does the Travis job?
+## On every commit to branch:
 
-On every commit to branch:
-1. Lint & test - see [ticket](https://github.com/orgs/bbc/projects/54#card-58874943) for Firebase (need to create one for Storybook)
+1. TODO: (Optional) Lint & test with Husky hook ([ticket](https://github.com/bbc/digital-paper-edit-storybook/issues/76))
 
-On branch before merging:
+## On merge to master:
 
-2. Bump version number of package (using [npm version](https://docs.npmjs.com/cli/v6/commands/npm-version))
-3. Update CHANGELOG.md with one sentence description and ref to issue #
+2. Squash and merge to one commit with ref to issue #
 
-On merge to master:
+## After merge, on master:
 
-4. Squash and merge down to one commit with ref to issue #
+3. Update CHANGELOG.md (to be added) with version, issue ref and one sentence description
+4. Bump version number of package using [npm version](https://docs.npmjs.com/cli/v6/commands/npm-version):
+```
+npm version [major|minor|patch]
+```
+5. Push to remote, with version tag added by npm version command:
+```
+git push --tags
+```
+(TODO: add `"postversion": "git push --tags"` to npm scripts to automate this step)
 
-After merge, on master:
+6. Check out the changes to the `release` branch to run the Travis CI job. This runs the steps specified in .travis.yml then `npm publish`.
+```
+git checkout release
+git merge master
+git push
+```
 
-5. Build dist folder, copy modified package.json (without react deps) and publish to NPM reg - script needed
-6. Tag commit with version number and create Github release - manual?
+6. [Create a release](https://docs.github.com/en/github/administering-a-repository/managing-releases-in-a-repository) on Github with the version number.
