@@ -6,10 +6,10 @@
 
 ## After merge, on master:
 2. Bump version number of package using [npm version](https://docs.npmjs.com/cli/v6/commands/npm-version):
-3. Update CHANGELOG.md with version, issue ref and one sentence description
 ```
 npm version [major|minor|patch]
 ```
+3. Update CHANGELOG.md with version, issue ref and one sentence description
 4. Check out the changes to the `release` branch to run the Travis CI job. This runs the steps specified in .travis.yml then `npm publish`.
 ```
 git checkout release
