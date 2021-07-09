@@ -9,11 +9,6 @@
 ```
 npm version [major|minor|patch]
 ```
-3. Update CHANGELOG.md with version, issue ref and one sentence description
-4. Check out the changes to the `release` branch to run the Travis CI job. This runs the steps specified in .travis.yml then `npm publish`.
-```
-git checkout release
-git merge master
-git push
-```
+3. Update CHANGELOG.md with version, issue ref and one sentence description and `push` changes
 5. [Create a release](https://docs.github.com/en/github/administering-a-repository/managing-releases-in-a-repository) on Github with the version number.
+The release will trigger a GitHub Actions workflow that publishes the storybook package to npm.
